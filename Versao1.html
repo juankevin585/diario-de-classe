@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Classe Digital - V1</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>DIÁRIO DE CLASSE DIGITAL</h1>
+        <h2>Controle de Frequência Escolar</h2>
+        <hr>
+    </header>
+
+    <main>
+
+        <h2>Selecione a Turma</h2>
+
+        <select id="turma" onchange="mostrarAlunos()">
+            <option value="1101">1º Ano - 1101</option>
+            <option value="2101">2º Ano - 2101</option>
+            <option value="3101">3º Ano - 3101</option>
+        </select>
+
+        <h2>Selecione o Turno</h2>
+
+        <select id="turno" onchange="mostrarAlunos()">
+            <option value="manha">Manhã</option>
+            <option value="tarde">Tarde</option>
+            <option value="noite">Noite</option>
+        </select>
+
+        <h2>Selecione o Dia da Semana</h2>
+
+        <select id="dia" onchange="mostrarAlunos()">
+            <option value="Segunda-feira">Segunda-feira</option>
+            <option value="Terca-feira">Terça-feira</option>
+            <option value="Quarta-feira">Quarta-feira</option>
+            <option value="Quinta-feira">Quinta-feira</option>
+            <option value="Sexta-feira">Sexta-feira</option>
+        </select>
+
+        <hr>
+
+        <h2 id="tituloLista">Lista de Alunos</h2>
+
+        <p id="identificacao"></p>
+
+        <p>
+            Todos os alunos começam como presentes.
+            Marque somente aqueles que faltaram.
+        </p>
+
+        <table border="1" cellpadding="8">
+
+            <thead>
+                <tr>
+                    <th>Nº</th>
+                    <th>Nome do Aluno</th>
+                    <th>Presença</th>
+                    <th>Falta</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaAlunos">
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <button type="button" onclick="registrarChamada()">
+            Registrar Chamada
+        </button>
+
+        <hr>
+
+        <h2>Resumo da Frequência</h2>
+
+        <p>Total de alunos: <strong id="total">10</strong></p>
+
+        <p>
+            Presentes:
+            <strong id="presentes">Aguardando registro</strong>
+        </p>
+
+        <p>
+            Faltas:
+            <strong id="faltas">Aguardando registro</strong>
+        </p>
+
+        <p id="mensagem"></p>
+
+    </main>
+
+    <footer>
+        <hr>
+        <p>Diário de Classe Digital - Versão 1.0</p>
+        <p>Sistema de apoio ao inspetor escolar</p>
+    </footer>
+
+
+    <script>
+
+        // ==================================
+        // LISTAS DE ALUNOS
+        // ==================================
+
+        const alunos = {
+
+            // TURMA 1101
+
+            "1101": {
+
+                "manha": [
+                    "Ana Oliveira",
+                    "Pedro Santos",
+                    "Maria Costa",
+                    "Lucas Almeida",
+                    "Julia Ferreira",
+                    "Gabriel Lima",
+                    "Sofia Rodrigues",
+                    "Miguel Souza",
+                    "Laura Martins",
+                    "Rafael Gomes"
+                ],
+
+                "tarde": [
+                    "Bianca Carvalho",
+                    "Daniel Ribeiro",
+                    "Isadora Mendes",
+                    "Caio Fernandes",
+                    "Letícia Barros",
+                    "Vitor Nascimento",
+                    "Manuela Lopes",
+                    "Samuel Castro",
+                    "Clara Teixeira",
+                    "Eduardo Freitas"
+                ],
+
+                "noite": [
+                    "Amanda Pereira",
+                    "Matheus Cardoso",
+                    "Nicole Azevedo",
+                    "Leonardo Batista",
+                    "Yasmin Monteiro",
+                    "Otávio Correia",
+                    "Valéria Duarte",
+                    "Diego Campos",
+                    "Rebeca Moreira",
+                    "André Lima"
+                ]
+
+            },
+
+
+            // TURMA 2101
+
+            "2101": {
+
+                "manha": [
+                    "Bruno Silva",
+                    "Camila Alves",
+                    "Felipe Rocha",
+                    "Isabela Mendes",
+                    "Arthur Ribeiro",
+                    "Luana Cardoso",
+                    "Enzo Barbosa",
+                    "Helena Dias",
+                    "Davi Nunes",
+                    "Alice Moreira"
+                ],
+
+                "tarde": [
+                    "Giovana Martins",
+                    "Murilo Costa",
+                    "Emanuel Souza",
+                    "Larissa Gomes",
+                    "Vinícius Oliveira",
+                    "Cecília Ferreira",
+                    "Heitor Lima",
+                    "Melissa Santos",
+                    "Ryan Carvalho",
+                    "Esther Rodrigues"
+                ],
+
+                "noite": [
+                    "Pietro Almeida",
+                    "Lara Fernandes",
+                    "Breno Castro",
+                    "Maitê Ribeiro",
+                    "Alexandre Barros",
+                    "Sophia Nascimento",
+                    "Danilo Lopes",
+                    "Agatha Teixeira",
+                    "Nicolas Freitas",
+                    "Isis Pereira"
+                ]
+
+            },
+
+
+            // TURMA 3101
+
+            "3101": {
+
+                "manha": [
+                    "Beatriz Lima",
+                    "João Pedro",
+                    "Mariana Costa",
+                    "Gustavo Souza",
+                    "Manuela Alves",
+                    "Thiago Martins",
+                    "Valentina Rocha",
+                    "Bernardo Silva",
+                    "Lívia Gomes",
+                    "Henrique Dias"
+                ],
+
+                "tarde": [
+                    "Maria Eduarda",
+                    "Rafael Carvalho",
+                    "Luiz Fernando",
+                    "Ana Clara",
+                    "Pedro Henrique",
+                    "Gabriela Santos",
+                    "João Victor",
+                    "Isadora Costa",
+                    "Felipe Mendes",
+                    "Laura Ribeiro"
+                ],
+
+                "noite": [
+                    "Davi Oliveira",
+                    "Marina Fernandes",
+                    "Arthur Lima",
+                    "Catarina Souza",
+                    "Samuel Pereira",
+                    "Elisa Martins",
+                    "Caetano Rocha",
+                    "Luiza Barros",
+                    "Miguel Castro",
+                    "Heloísa Nunes"
+                ]
+
+            }
+
+        };
+
+
+        // ==================================
+        // REGISTROS DAS CHAMADAS
+        // ==================================
+
+        let registros = {};
+
+        let chamadaAtual = "";
+
+
+        // ==================================
+        // IDENTIFICAR A CHAMADA
+        // ==================================
+
+        function obterChave() {
+
+            const turma = document.getElementById("turma").value;
+
+            const turno = document.getElementById("turno").value;
+
+            const dia = document.getElementById("dia").value;
+
+            return turma + "-" + turno + "-" + dia;
+
+        }
+
+
+        // ==================================
+        // MOSTRAR ALUNOS
+        // ==================================
+
+        function mostrarAlunos() {
+
+            const turma = document.getElementById("turma").value;
+
+            const turno = document.getElementById("turno").value;
+
+            const dia = document.getElementById("dia").value;
+
+            const lista = alunos[turma][turno];
+
+            chamadaAtual = obterChave();
+
+            // Criar registro se ainda não existir
+
+            if (!registros[chamadaAtual]) {
+
+                registros[chamadaAtual] = lista.map(() => true);
+
+            }
+
+            // Atualizar identificação
+
+            const nomeTurma = {
+                "1101": "1º Ano - 1101",
+                "2101": "2º Ano - 2101",
+                "3101": "3º Ano - 3101"
+            };
+
+            const nomeTurno = {
+                "manha": "Manhã",
+                "tarde": "Tarde",
+                "noite": "Noite"
+            };
+
+            document.getElementById("tituloLista").textContent =
+                "Lista de Alunos";
+
+            document.getElementById("identificacao").textContent =
+                "Turma: " + nomeTurma[turma] +
+                " | Turno: " + nomeTurno[turno] +
+                " | Dia: " + dia;
+
+            // Limpar lista anterior
+
+            const tabela = document.getElementById("listaAlunos");
+
+            tabela.innerHTML = "";
+
+            // Criar os 10 alunos
+
+            lista.forEach((nome, indice) => {
+
+                const linha = document.createElement("tr");
+
+                const numero = document.createElement("td");
+
+                numero.textContent = String(indice + 1).padStart(2, "0");
+
+                const nomeAluno = document.createElement("td");
+
+                nomeAluno.textContent = nome;
+
+                const colunaPresenca = document.createElement("td");
+
+                const presenca = document.createElement("input");
+
+                presenca.type = "radio";
+
+                presenca.name = "aluno" + indice;
+
+                presenca.value = "presente";
+
+                presenca.checked = registros[chamadaAtual][indice];
+
+                const colunaFalta = document.createElement("td");
+
+                const falta = document.createElement("input");
+
+                falta.type = "radio";
+
+                falta.name = "aluno" + indice;
+
+                falta.value = "falta";
+
+                falta.checked = !registros[chamadaAtual][indice];
+
+                // Salvar alteração da presença
+
+                presenca.addEventListener("change", function() {
+
+                    registros[chamadaAtual][indice] = true;
+
+                });
+
+                falta.addEventListener("change", function() {
+
+                    registros[chamadaAtual][indice] = false;
+
+                });
+
+                colunaPresenca.appendChild(presenca);
+
+                colunaFalta.appendChild(falta);
+
+                linha.appendChild(numero);
+
+                linha.appendChild(nomeAluno);
+
+                linha.appendChild(colunaPresenca);
+
+                linha.appendChild(colunaFalta);
+
+                tabela.appendChild(linha);
+
+            });
+
+            // Atualizar resumo
+
+            document.getElementById("total").textContent = 10;
+
+            document.getElementById("presentes").textContent =
+                "Aguardando registro";
+
+            document.getElementById("faltas").textContent =
+                "Aguardando registro";
+
+            document.getElementById("mensagem").textContent = "";
+
+        }
+
+
+        // ==================================
+        // REGISTRAR CHAMADA
+        // ==================================
+
+        function registrarChamada() {
+
+            const turma = document.getElementById("turma").value;
+
+            const turno = document.getElementById("turno").value;
+
+            const dia = document.getElementById("dia").value;
+
+            const lista = alunos[turma][turno];
+
+            let totalPresentes = 0;
+
+            let totalFaltas = 0;
+
+            // Contar presentes e faltas
+
+            lista.forEach((nome, indice) => {
+
+                if (registros[chamadaAtual][indice] === true) {
+
+                    totalPresentes++;
+
+                } else {
+
+                    totalFaltas++;
+
+                }
+
+            });
+
+            // Atualizar resumo
+
+            document.getElementById("total").textContent = 10;
+
+            document.getElementById("presentes").textContent =
+                totalPresentes;
+
+            document.getElementById("faltas").textContent =
+                totalFaltas;
+
+            document.getElementById("mensagem").textContent =
+                "Chamada registrada com sucesso!";
+
+            alert(
+                "Chamada registrada!\n\n" +
+                "Turma: " + turma + "\n" +
+                "Presentes: " + totalPresentes + "\n" +
+                "Faltas: " + totalFaltas
+            );
+
+        }
+
+
+        // ==================================
+        // INICIAR SISTEMA
+        // ==================================
+
+        mostrarAlunos();
+
+    </script>
+
+</body>
+
+</html>

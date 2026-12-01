@@ -1,0 +1,2019 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Classe Digital - V3</title>
+
+<style>
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #123b68, #2563eb);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.subtitulo {
+    margin-bottom: 25px;
+}
+
+.subtitulo h2 {
+    color: #123b68;
+    margin-bottom: 8px;
+}
+
+.subtitulo p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+.navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.nav-btn {
+    padding: 12px 17px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #475569;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-btn.ativo {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+/* =========================
+   CARTÕES
+========================= */
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card h3 {
+    color: #123b68;
+    margin-bottom: 18px;
+}
+
+.pagina {
+    display: none;
+}
+
+.pagina.ativa {
+    display: block;
+}
+
+/* =========================
+   SELETORES
+========================= */
+
+.seletores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.campo label.titulo-campo {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+.campo select,
+.campo input[type="date"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo select:focus,
+.campo input:focus {
+    border-color: #2563eb;
+}
+
+/* =========================
+   DIAS DA SEMANA
+========================= */
+
+.dias-semana {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+}
+
+.dia-opcao {
+    cursor: pointer;
+}
+
+.dia-opcao input {
+    display: none;
+}
+
+.dia-opcao span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: #475569;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.dia-opcao input:checked + span {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+/* =========================
+   RESUMO
+========================= */
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.resumo-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #0000000c;
+    border-left: 5px solid #2563eb;
+}
+
+.resumo-card.presentes {
+    border-left-color: #16a34a;
+}
+
+.resumo-card.faltas {
+    border-left-color: #dc2626;
+}
+
+.resumo-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.resumo-card h2 {
+    font-size: 30px;
+    color: #123b68;
+}
+
+.resumo-card.presentes h2 {
+    color: #16a34a;
+}
+
+.resumo-card.faltas h2 {
+    color: #dc2626;
+}
+
+/* =========================
+   TABELAS
+========================= */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+thead {
+    background: #eff6ff;
+}
+
+th {
+    padding: 14px 10px;
+    color: #123b68;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+td:first-child,
+th:first-child {
+    text-align: center;
+}
+
+/* =========================
+   PRESENÇA E FALTA
+========================= */
+
+.opcoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.opcoes label {
+    cursor: pointer;
+}
+
+.opcoes input {
+    display: none;
+}
+
+.opcoes span {
+    display: inline-block;
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.opcoes input[value="presente"]:checked + span {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+.opcoes input[value="falta"]:checked + span {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.presente {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.falta {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.acoes {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-azul {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-verde {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-cinza {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.btn-vermelho {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-pequeno {
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+/* =========================
+   MENSAGENS
+========================= */
+
+.mensagem {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+.vazio {
+    color: #64748b;
+    text-align: center;
+    padding: 25px;
+}
+
+/* =========================
+   ESTATÍSTICAS
+========================= */
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.estatistica {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.estatistica h4 {
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.estatistica strong {
+    font-size: 25px;
+    color: #123b68;
+}
+
+.barra {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.barra-preenchimento {
+    height: 100%;
+    background: #16a34a;
+    transition: width 0.3s;
+}
+
+/* =========================
+   HISTÓRICO
+========================= */
+
+.historico-info {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================
+   IMPRESSÃO
+========================= */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    header {
+        background: white !important;
+        color: black !important;
+        padding: 15px;
+    }
+
+    header p {
+        color: black;
+    }
+
+    .navegacao,
+    .acoes,
+    .subtitulo,
+    .selecao-impressao,
+    footer,
+    .mensagem {
+        display: none !important;
+    }
+
+    .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .card,
+    .resumo-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .pagina {
+        display: none !important;
+    }
+
+    .pagina.ativa {
+        display: block !important;
+    }
+
+    .opcoes input {
+        display: inline;
+    }
+
+    .opcoes span {
+        display: none;
+    }
+
+    .tabela-container {
+        overflow: visible;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .seletores {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .estatisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .dias-semana {
+        gap: 4px;
+    }
+
+    .dia-opcao span {
+        font-size: 11px;
+        padding: 12px 2px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DIÁRIO DE CLASSE DIGITAL</h1>
+    <p>Sistema de Controle de Frequência Escolar</p>
+</header>
+
+<main class="container">
+
+    <section class="subtitulo">
+        <h2>Bem-vindo ao Diário de Classe</h2>
+        <p>Controle, acompanhe e consulte a frequência escolar.</p>
+    </section>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navegacao">
+
+        <button class="nav-btn ativo"
+            onclick="abrirPagina('chamada', this)">
+            <span>✓</span> Chamada
+        </button>
+
+        <button class="nav-btn"
+            onclick="abrirPagina('historico', this)">
+            <span>▤</span> Histórico
+        </button>
+
+        <button class="nav-btn"
+            onclick="abrirPagina('estatisticas', this)">
+            <span>▥</span> Estatísticas
+        </button>
+
+        <button class="nav-btn"
+            onclick="abrirPagina('relatorios', this)">
+            <span>⇩</span> Relatórios
+        </button>
+
+    </nav>
+
+
+    <!-- ==================================
+         PÁGINA DE CHAMADA
+    =================================== -->
+
+    <section id="pagina-chamada" class="pagina ativa">
+
+        <div class="card">
+
+            <h3>Identificação da Chamada</h3>
+
+            <div class="seletores">
+
+                <div class="campo">
+
+                    <label class="titulo-campo" for="turma">
+                        Turma
+                    </label>
+
+                    <select id="turma" onchange="mostrarAlunos()">
+                        <option value="1101">1º Ano - 1101</option>
+                        <option value="2101">2º Ano - 2101</option>
+                        <option value="3101">3º Ano - 3101</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label class="titulo-campo" for="turno">
+                        Turno
+                    </label>
+
+                    <select id="turno" onchange="mostrarAlunos()">
+                        <option value="manha">Manhã</option>
+                        <option value="tarde">Tarde</option>
+                        <option value="noite">Noite</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label class="titulo-campo" for="data">
+                        Data da chamada
+                    </label>
+
+                    <input type="date"
+                        id="data"
+                        onchange="mostrarAlunos()">
+
+                </div>
+
+            </div>
+
+            <div style="margin-top:22px">
+
+                <label class="titulo-campo">
+                    Dia da semana
+                </label>
+
+                <div class="dias-semana">
+
+                    <label class="dia-opcao">
+                        <input type="radio" name="dia"
+                            value="1" onchange="selecionarDia(1)">
+                        <span>SEG</span>
+                    </label>
+
+                    <label class="dia-opcao">
+                        <input type="radio" name="dia"
+                            value="2" onchange="selecionarDia(2)">
+                        <span>TER</span>
+                    </label>
+
+                    <label class="dia-opcao">
+                        <input type="radio" name="dia"
+                            value="3" onchange="selecionarDia(3)">
+                        <span>QUA</span>
+                    </label>
+
+                    <label class="dia-opcao">
+                        <input type="radio" name="dia"
+                            value="4" onchange="selecionarDia(4)">
+                        <span>QUI</span>
+                    </label>
+
+                    <label class="dia-opcao">
+                        <input type="radio" name="dia"
+                            value="5" onchange="selecionarDia(5)">
+                        <span>SEX</span>
+                    </label>
+
+                </div>
+
+                <p style="color:#64748b;font-size:12px;margin-top:9px">
+                    Escolha a data ou clique em um dia da semana.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESUMO -->
+
+        <section class="resumo">
+
+            <div class="resumo-card">
+                <p>Total de alunos</p>
+                <h2 id="total">10</h2>
+            </div>
+
+            <div class="resumo-card presentes">
+                <p>Presentes</p>
+                <h2 id="presentes">10</h2>
+            </div>
+
+            <div class="resumo-card faltas">
+                <p>Faltas</p>
+                <h2 id="faltas">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- LISTA -->
+
+        <section class="card">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+
+                <h3 style="margin:0">Lista de Alunos</h3>
+
+                <span class="contador"
+                    id="contador">
+                    10 alunos
+                </span>
+
+            </div>
+
+            <p id="identificacao"
+                style="color:#64748b;font-size:13px;margin-bottom:15px">
+            </p>
+
+            <p style="color:#64748b;font-size:13px;margin-bottom:15px">
+                Todos começam como presentes. Marque somente os alunos que faltaram.
+            </p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Nome do Aluno</th>
+                            <th>Frequência</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAlunos"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="acoes">
+
+                <button class="btn btn-azul"
+                    onclick="registrarChamada()">
+                    Registrar Chamada
+                </button>
+
+                <button class="btn btn-cinza"
+                    onclick="limparChamada()">
+                    Restaurar Presentes
+                </button>
+
+                <button class="btn btn-verde"
+                    onclick="imprimirChamada()">
+                    Imprimir Chamada
+                </button>
+
+            </div>
+
+            <p class="mensagem" id="mensagem"></p>
+
+        </section>
+
+    </section>
+
+
+    <!-- ==================================
+         PÁGINA DE HISTÓRICO
+    =================================== -->
+
+    <section id="pagina-historico" class="pagina">
+
+        <section class="card">
+
+            <h3>Histórico de Chamadas</h3>
+
+            <p class="historico-info">
+                Consulte todas as chamadas registradas anteriormente.
+            </p>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Turma</th>
+                            <th>Turno</th>
+                            <th>Presentes</th>
+                            <th>Faltas</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaHistorico"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="semHistorico" class="vazio">
+                Nenhuma chamada registrada ainda.
+            </p>
+
+        </section>
+
+    </section>
+
+
+    <!-- ==================================
+         PÁGINA DE ESTATÍSTICAS
+    =================================== -->
+
+    <section id="pagina-estatisticas" class="pagina">
+
+        <section class="card">
+
+            <h3>Estatísticas Gerais</h3>
+
+            <p class="historico-info">
+                Resumo das chamadas registradas no sistema.
+            </p>
+
+            <div class="resumo">
+
+                <div class="resumo-card">
+                    <p>Chamadas registradas</p>
+                    <h2 id="totalChamadas">0</h2>
+                </div>
+
+                <div class="resumo-card presentes">
+                    <p>Presenças registradas</p>
+                    <h2 id="totalPresencas">0</h2>
+                </div>
+
+                <div class="resumo-card faltas">
+                    <p>Faltas registradas</p>
+                    <h2 id="totalFaltas">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h3>Frequência por Turma e Turno</h3>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Turma</th>
+                            <th>Turno</th>
+                            <th>Chamadas</th>
+                            <th>Presenças</th>
+                            <th>Faltas</th>
+                            <th>Frequência</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaEstatisticas"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ==================================
+         PÁGINA DE RELATÓRIOS
+    =================================== -->
+
+    <section id="pagina-relatorios" class="pagina">
+
+        <section class="card">
+
+            <h3>Relatórios de Frequência</h3>
+
+            <p class="historico-info">
+                Exporte as chamadas registradas ou imprima os relatórios.
+            </p>
+
+            <div class="acoes">
+
+                <button class="btn btn-verde"
+                    onclick="exportarCSV()">
+                    Exportar para Excel (CSV)
+                </button>
+
+                <button class="btn btn-azul"
+                    onclick="imprimirHistorico()">
+                    Imprimir Histórico
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h3>Resumo das Informações</h3>
+
+            <p id="resumoRelatorio">
+                Nenhuma chamada registrada.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>Diário de Classe Digital - Versão 3.0</p>
+    <p>Sistema de apoio ao inspetor escolar</p>
+
+</footer>
+
+
+<script>
+
+/* =====================================
+   1. LISTAS DOS 90 ALUNOS
+===================================== */
+
+const alunos = {
+
+    "1101": {
+
+        "manha": [
+            "Ana Oliveira",
+            "Pedro Santos",
+            "Maria Costa",
+            "Lucas Almeida",
+            "Julia Ferreira",
+            "Gabriel Lima",
+            "Sofia Rodrigues",
+            "Miguel Souza",
+            "Laura Martins",
+            "Rafael Gomes"
+        ],
+
+        "tarde": [
+            "Bianca Carvalho",
+            "Daniel Ribeiro",
+            "Isadora Mendes",
+            "Caio Fernandes",
+            "Letícia Barros",
+            "Vitor Nascimento",
+            "Manuela Lopes",
+            "Samuel Castro",
+            "Clara Teixeira",
+            "Eduardo Freitas"
+        ],
+
+        "noite": [
+            "Amanda Pereira",
+            "Matheus Cardoso",
+            "Nicole Azevedo",
+            "Leonardo Batista",
+            "Yasmin Monteiro",
+            "Otávio Correia",
+            "Valéria Duarte",
+            "Diego Campos",
+            "Rebeca Moreira",
+            "André Lima"
+        ]
+
+    },
+
+    "2101": {
+
+        "manha": [
+            "Bruno Silva",
+            "Camila Alves",
+            "Felipe Rocha",
+            "Isabela Mendes",
+            "Arthur Ribeiro",
+            "Luana Cardoso",
+            "Enzo Barbosa",
+            "Helena Dias",
+            "Davi Nunes",
+            "Alice Moreira"
+        ],
+
+        "tarde": [
+            "Giovana Martins",
+            "Murilo Costa",
+            "Emanuel Souza",
+            "Larissa Gomes",
+            "Vinícius Oliveira",
+            "Cecília Ferreira",
+            "Heitor Lima",
+            "Melissa Santos",
+            "Ryan Carvalho",
+            "Esther Rodrigues"
+        ],
+
+        "noite": [
+            "Pietro Almeida",
+            "Lara Fernandes",
+            "Breno Castro",
+            "Maitê Ribeiro",
+            "Alexandre Barros",
+            "Sophia Nascimento",
+            "Danilo Lopes",
+            "Agatha Teixeira",
+            "Nicolas Freitas",
+            "Isis Pereira"
+        ]
+
+    },
+
+    "3101": {
+
+        "manha": [
+            "Beatriz Lima",
+            "João Pedro",
+            "Mariana Costa",
+            "Gustavo Souza",
+            "Manuela Alves",
+            "Thiago Martins",
+            "Valentina Rocha",
+            "Bernardo Silva",
+            "Lívia Gomes",
+            "Henrique Dias"
+        ],
+
+        "tarde": [
+            "Maria Eduarda",
+            "Rafael Carvalho",
+            "Luiz Fernando",
+            "Ana Clara",
+            "Pedro Henrique",
+            "Gabriela Santos",
+            "João Victor",
+            "Isadora Costa",
+            "Felipe Mendes",
+            "Laura Ribeiro"
+        ],
+
+        "noite": [
+            "Davi Oliveira",
+            "Marina Fernandes",
+            "Arthur Lima",
+            "Catarina Souza",
+            "Samuel Pereira",
+            "Elisa Martins",
+            "Caetano Rocha",
+            "Luiza Barros",
+            "Miguel Castro",
+            "Heloísa Nunes"
+        ]
+
+    }
+
+};
+
+
+/* =====================================
+   2. ARMAZENAMENTO LOCAL
+===================================== */
+
+const CHAVE_DADOS = "diarioClasseV3";
+
+let dados = {};
+
+try {
+
+    dados = JSON.parse(
+        localStorage.getItem(CHAVE_DADOS)
+    ) || {};
+
+} catch (erro) {
+
+    dados = {};
+
+}
+
+if (!dados.rascunhos) {
+    dados.rascunhos = {};
+}
+
+if (!dados.chamadas) {
+    dados.chamadas = {};
+}
+
+
+/* =====================================
+   3. FUNÇÕES DE APOIO
+===================================== */
+
+function salvarDados() {
+
+    try {
+
+        localStorage.setItem(
+            CHAVE_DADOS,
+            JSON.stringify(dados)
+        );
+
+    } catch (erro) {
+
+        alert(
+            "Não foi possível salvar os dados. " +
+            "Verifique o espaço disponível no navegador."
+        );
+
+    }
+
+}
+
+
+function dataLocal() {
+
+    const agora = new Date();
+
+    const ano = agora.getFullYear();
+
+    const mes = String(
+        agora.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        agora.getDate()
+    ).padStart(2, "0");
+
+    return ano + "-" + mes + "-" + dia;
+
+}
+
+
+function formatarData(data) {
+
+    if (!data) return "";
+
+    const partes = data.split("-");
+
+    return partes[2] + "/" + partes[1] + "/" + partes[0];
+
+}
+
+
+function nomeTurma(turma) {
+
+    const nomes = {
+        "1101": "1º Ano - 1101",
+        "2101": "2º Ano - 2101",
+        "3101": "3º Ano - 3101"
+    };
+
+    return nomes[turma];
+
+}
+
+
+function nomeTurno(turno) {
+
+    const nomes = {
+        "manha": "Manhã",
+        "tarde": "Tarde",
+        "noite": "Noite"
+    };
+
+    return nomes[turno];
+
+}
+
+
+function nomeDia(numero) {
+
+    const dias = [
+        "Domingo",
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Sábado"
+    ];
+
+    return dias[numero];
+
+}
+
+
+/* =====================================
+   4. DATA E DIA DA SEMANA
+===================================== */
+
+function obterDiaSelecionado() {
+
+    return document.querySelector(
+        'input[name="dia"]:checked'
+    );
+
+}
+
+
+function atualizarDiaDaSemana() {
+
+    const data = document.getElementById("data").value;
+
+    if (!data) return;
+
+    const dia = new Date(
+        data + "T12:00:00"
+    ).getDay();
+
+    document.querySelectorAll(
+        'input[name="dia"]'
+    ).forEach(opcao => {
+
+        opcao.checked = Number(opcao.value) === dia;
+
+    });
+
+}
+
+
+function selecionarDia(numero) {
+
+    const campo = document.getElementById("data");
+
+    let data = new Date(
+        campo.value + "T12:00:00"
+    );
+
+    const diaAtual = data.getDay();
+
+    // Segunda-feira da semana selecionada
+
+    const diferenca = diaAtual === 0
+        ? -6
+        : 1 - diaAtual;
+
+    data.setDate(
+        data.getDate() + diferenca + numero - 1
+    );
+
+    const ano = data.getFullYear();
+
+    const mes = String(
+        data.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        data.getDate()
+    ).padStart(2, "0");
+
+    campo.value = ano + "-" + mes + "-" + dia;
+
+    mostrarAlunos();
+
+}
+
+
+/* =====================================
+   5. IDENTIFICAR A CHAMADA
+===================================== */
+
+function obterChave() {
+
+    const turma = document.getElementById("turma").value;
+
+    const turno = document.getElementById("turno").value;
+
+    const data = document.getElementById("data").value;
+
+    return turma + "-" + turno + "-" + data;
+
+}
+
+
+function obterListaAtual() {
+
+    const turma = document.getElementById("turma").value;
+
+    const turno = document.getElementById("turno").value;
+
+    return alunos[turma][turno];
+
+}
+
+
+/* =====================================
+   6. OBTER OU CRIAR RASCUNHO
+===================================== */
+
+function obterRascunho(chave) {
+
+    const lista = obterListaAtual();
+
+    if (!dados.rascunhos[chave]) {
+
+        dados.rascunhos[chave] = lista.map(() => true);
+
+    }
+
+    return dados.rascunhos[chave];
+
+}
+
+
+/* =====================================
+   7. ABRIR PÁGINAS
+===================================== */
+
+function abrirPagina(nome, botao) {
+
+    document.querySelectorAll(".pagina").forEach(pagina => {
+
+        pagina.classList.remove("ativa");
+
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(item => {
+
+        item.classList.remove("ativo");
+
+    });
+
+    document.getElementById(
+        "pagina-" + nome
+    ).classList.add("ativa");
+
+    botao.classList.add("ativo");
+
+    if (nome === "historico") {
+        mostrarHistorico();
+    }
+
+    if (nome === "estatisticas") {
+        mostrarEstatisticas();
+    }
+
+    if (nome === "relatorios") {
+        mostrarResumoRelatorio();
+    }
+
+}
+
+
+/* =====================================
+   8. MOSTRAR ALUNOS
+===================================== */
+
+function mostrarAlunos() {
+
+    const data = document.getElementById("data").value;
+
+    if (!data) return;
+
+    atualizarDiaDaSemana();
+
+    const turma = document.getElementById("turma").value;
+
+    const turno = document.getElementById("turno").value;
+
+    const chave = obterChave();
+
+    const lista = obterListaAtual();
+
+    const nomes = dados.rascunhos[chave] ||
+        dados.chamadas[chave]?.presencas ||
+        null;
+
+    if (!dados.rascunhos[chave]) {
+
+        dados.rascunhos[chave] = nomes
+            ? [...nomes]
+            : lista.map(() => true);
+
+        salvarDados();
+
+    }
+
+    const presencas = dados.rascunhos[chave];
+
+    document.getElementById("identificacao").textContent =
+        nomeTurma(turma) + " | " +
+        nomeTurno(turno) + " | " +
+        formatarData(data) + " | " +
+        nomeDia(new Date(data + "T12:00:00").getDay());
+
+    const tabela = document.getElementById("listaAlunos");
+
+    tabela.innerHTML = "";
+
+    lista.forEach((nome, indice) => {
+
+        const presente = presencas[indice];
+
+        const linha = document.createElement("tr");
+
+        linha.innerHTML = `
+            <td>${String(indice + 1).padStart(2, "0")}</td>
+
+            <td>${nome}</td>
+
+            <td>
+                <div class="opcoes">
+
+                    <label>
+                        <input type="radio"
+                            name="aluno${indice}"
+                            value="presente"
+                            ${presente ? "checked" : ""}>
+
+                        <span>Presente</span>
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                            name="aluno${indice}"
+                            value="falta"
+                            ${!presente ? "checked" : ""}>
+
+                        <span>Falta</span>
+                    </label>
+
+                </div>
+            </td>
+
+            <td>
+                <span class="status ${presente ? "presente" : "falta"}"
+                    id="status${indice}">
+                    ${presente ? "Presente" : "Falta"}
+                </span>
+            </td>
+        `;
+
+        linha.querySelectorAll("input").forEach(opcao => {
+
+            opcao.addEventListener("change", function() {
+
+                const estaPresente =
+                    this.value === "presente";
+
+                dados.rascunhos[chave][indice] =
+                    estaPresente;
+
+                salvarDados();
+
+                const status = document.getElementById(
+                    "status" + indice
+                );
+
+                status.textContent = estaPresente
+                    ? "Presente"
+                    : "Falta";
+
+                status.className = estaPresente
+                    ? "status presente"
+                    : "status falta";
+
+                atualizarResumo();
+
+                document.getElementById("mensagem").textContent =
+                    "Alteração realizada. Registre a chamada para confirmar.";
+
+            });
+
+        });
+
+        tabela.appendChild(linha);
+
+    });
+
+    document.getElementById("contador").textContent =
+        lista.length + " alunos";
+
+    atualizarResumo();
+
+    const registrada = dados.chamadas[chave];
+
+    document.getElementById("mensagem").textContent =
+        registrada
+        ? "Esta chamada já foi registrada. Você pode atualizá-la."
+        : "";
+
+}
+
+
+/* =====================================
+   9. ATUALIZAR RESUMO
+===================================== */
+
+function atualizarResumo() {
+
+    const chave = obterChave();
+
+    const lista = dados.rascunhos[chave];
+
+    if (!lista) return;
+
+    const presentes = lista.filter(
+        item => item === true
+    ).length;
+
+    const faltas = lista.length - presentes;
+
+    document.getElementById("total").textContent =
+        lista.length;
+
+    document.getElementById("presentes").textContent =
+        presentes;
+
+    document.getElementById("faltas").textContent =
+        faltas;
+
+}
+
+
+/* =====================================
+   10. REGISTRAR CHAMADA
+===================================== */
+
+function registrarChamada() {
+
+    const chave = obterChave();
+
+    const turma = document.getElementById("turma").value;
+
+    const turno = document.getElementById("turno").value;
+
+    const data = document.getElementById("data").value;
+
+    const lista = obterListaAtual();
+
+    if (!data) {
+
+        alert("Selecione uma data para registrar a chamada.");
+
+        return;
+
+    }
+
+    const presencas = [
+        ...dados.rascunhos[chave]
+    ];
+
+    const presentes = presencas.filter(
+        item => item === true
+    ).length;
+
+    const faltas = presencas.length - presentes;
+
+    dados.chamadas[chave] = {
+
+        turma: turma,
+
+        turno: turno,
+
+        data: data,
+
+        nomes: [...lista],
+
+        presencas: presencas,
+
+        presentes: presentes,
+
+        faltas: faltas,
+
+        total: lista.length,
+
+        registradoEm: new Date().toISOString()
+
+    };
+
+    salvarDados();
+
+    atualizarResumo();
+
+    document.getElementById("mensagem").textContent =
+        "✓ Chamada registrada e salva com sucesso!";
+
+    alert(
+        "CHAMADA REGISTRADA!\n\n" +
+        "Turma: " + nomeTurma(turma) + "\n" +
+        "Turno: " + nomeTurno(turno) + "\n" +
+        "Data: " + formatarData(data) + "\n\n" +
+        "Presentes: " + presentes + "\n" +
+        "Faltas: " + faltas
+    );
+
+}
+
+
+/* =====================================
+   11. RESTAURAR PRESENTES
+===================================== */
+
+function limparChamada() {
+
+    const confirmar = confirm(
+        "Deseja marcar todos os alunos como presentes?"
+    );
+
+    if (!confirmar) return;
+
+    const chave = obterChave();
+
+    const lista = obterListaAtual();
+
+    dados.rascunhos[chave] =
+        lista.map(() => true);
+
+    salvarDados();
+
+    mostrarAlunos();
+
+    document.getElementById("mensagem").textContent =
+        "Todos foram marcados como presentes.";
+
+}
+
+
+/* =====================================
+   12. HISTÓRICO DE CHAMADAS
+===================================== */
+
+function mostrarHistorico() {
+
+    const tabela = document.getElementById("listaHistorico");
+
+    tabela.innerHTML = "";
+
+    const chamadas = Object.values(dados.chamadas)
+        .sort((a, b) => b.data.localeCompare(a.data));
+
+    document.getElementById("semHistorico").style.display =
+        chamadas.length ? "none" : "block";
+
+    chamadas.forEach(chamada => {
+
+        const linha = document.createElement("tr");
+
+        linha.innerHTML = `
+            <td>${formatarData(chamada.data)}</td>
+            <td>${nomeTurma(chamada.turma)}</td>
+            <td>${nomeTurno(chamada.turno)}</td>
+            <td style="color:#16a34a;font-weight:bold">
+                ${chamada.presentes}
+            </td>
+            <td style="color:#dc2626;font-weight:bold">
+                ${chamada.faltas}
+            </td>
+            <td>
+                <button class="btn btn-azul btn-pequeno"
+                    onclick="abrirChamada('${chamada.turma}','${chamada.turno}','${chamada.data}')">
+                    Consultar
+                </button>
+            </td>
+        `;
+
+        tabela.appendChild(linha);
+
+    });
+
+}
+
+
+/* =====================================
+   13. CONSULTAR CHAMADA ANTERIOR
+===================================== */
+
+function abrirChamada(turma, turno, data) {
+
+    document.getElementById("turma").value = turma;
+
+    document.getElementById("turno").value = turno;
+
+    document.getElementById("data").value = data;
+
+    const chave = turma + "-" + turno + "-" + data;
+
+    const chamada = dados.chamadas[chave];
+
+    dados.rascunhos[chave] = [
+        ...chamada.presencas
+    ];
+
+    salvarDados();
+
+    document.querySelectorAll(".pagina").forEach(pagina => {
+        pagina.classList.remove("ativa");
+    });
+
+    document.getElementById("pagina-chamada")
+        .classList.add("ativa");
+
+    document.querySelectorAll(".nav-btn").forEach(botao => {
+        botao.classList.remove("ativo");
+    });
+
+    document.querySelectorAll(".nav-btn")[0]
+        .classList.add("ativo");
+
+    mostrarAlunos();
+
+}
+
+
+/* =====================================
+   14. ESTATÍSTICAS
+===================================== */
+
+function mostrarEstatisticas() {
+
+    const chamadas = Object.values(dados.chamadas);
+
+    let totalPresencas = 0;
+
+    let totalFaltas = 0;
+
+    chamadas.forEach(chamada => {
+
+        totalPresencas += chamada.presentes;
+
+        totalFaltas += chamada.faltas;
+
+    });
+
+    document.getElementById("totalChamadas").textContent =
+        chamadas.length;
+
+    document.getElementById("totalPresencas").textContent =
+        totalPresencas;
+
+    document.getElementById("totalFaltas").textContent =
+        totalFaltas;
+
+    const tabela = document.getElementById(
+        "tabelaEstatisticas"
+    );
+
+    tabela.innerHTML = "";
+
+    ["1101", "2101", "3101"].forEach(turma => {
+
+        ["manha", "tarde", "noite"].forEach(turno => {
+
+            const selecionadas = chamadas.filter(
+                chamada =>
+                    chamada.turma === turma &&
+                    chamada.turno === turno
+            );
+
+            const qtdChamadas = selecionadas.length;
+
+            const presentes = selecionadas.reduce(
+                (soma, item) => soma + item.presentes,
+                0
+            );
+
+            const faltas = selecionadas.reduce(
+                (soma, item) => soma + item.faltas,
+                0
+            );
+
+            const total = presentes + faltas;
+
+            const percentual = total > 0
+                ? (presentes / total * 100).toFixed(1)
+                : "0.0";
+
+            const linha = document.createElement("tr");
+
+            linha.innerHTML = `
+                <td>${nomeTurma(turma)}</td>
+                <td>${nomeTurno(turno)}</td>
+                <td>${qtdChamadas}</td>
+                <td style="color:#16a34a;font-weight:bold">
+                    ${presentes}
+                </td>
+                <td style="color:#dc2626;font-weight:bold">
+                    ${faltas}
+                </td>
+                <td>${percentual}%</td>
+            `;
+
+            tabela.appendChild(linha);
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   15. EXPORTAR CSV PARA EXCEL
+===================================== */
+
+function exportarCSV() {
+
+    const chamadas = Object.values(dados.chamadas);
+
+    if (chamadas.length === 0) {
+
+        alert("Não existem chamadas registradas para exportar.");
+
+        return;
+
+    }
+
+    const linhas = [];
+
+    linhas.push([
+        "Data",
+        "Turma",
+        "Turno",
+        "Número",
+        "Nome do Aluno",
+        "Situação"
+    ]);
+
+    chamadas.forEach(chamada => {
+
+        chamada.nomes.forEach((nome, indice) => {
+
+            linhas.push([
+
+                formatarData(chamada.data),
+
+                nomeTurma(chamada.turma),
+
+                nomeTurno(chamada.turno),
+
+                indice + 1,
+
+                nome,
+
+                chamada.presencas[indice]
+                    ? "Presente"
+                    : "Falta"
+
+            ]);
+
+        });
+
+    });
+
+    function escaparCSV(valor) {
+
+        return '"' +
+            String(valor).replace(/"/g, '""') +
+            '"';
+
+    }
+
+    const conteudo = "\uFEFF" + linhas.map(
+        linha => linha.map(escaparCSV).join(";")
+    ).join("\r\n");
+
+    const arquivo = new Blob(
+        [conteudo],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(arquivo);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "relatorio_diario_classe_v3.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* =====================================
+   16. RESUMO DO RELATÓRIO
+===================================== */
+
+function mostrarResumoRelatorio() {
+
+    const chamadas = Object.values(dados.chamadas);
+
+    const presentes = chamadas.reduce(
+        (soma, item) => soma + item.presentes,
+        0
+    );
+
+    const faltas = chamadas.reduce(
+        (soma, item) => soma + item.faltas,
+        0
+    );
+
+    document.getElementById("resumoRelatorio").textContent =
+
+        "Chamadas registradas: " + chamadas.length +
+        " | Presenças: " + presentes +
+        " | Faltas: " + faltas;
+
+}
+
+
+/* =====================================
+   17. IMPRESSÃO
+===================================== */
+
+function imprimirChamada() {
+
+    window.print();
+
+}
+
+
+function imprimirHistorico() {
+
+    mostrarHistorico();
+
+    document.querySelectorAll(".pagina").forEach(pagina => {
+        pagina.classList.remove("ativa");
+    });
+
+    document.getElementById("pagina-historico")
+        .classList.add("ativa");
+
+    document.querySelectorAll(".nav-btn").forEach(botao => {
+        botao.classList.remove("ativo");
+    });
+
+    document.querySelectorAll(".nav-btn")[1]
+        .classList.add("ativo");
+
+    window.print();
+
+}
+
+
+/* =====================================
+   18. INICIALIZAÇÃO
+===================================== */
+
+document.getElementById("data").value = dataLocal();
+
+atualizarDiaDaSemana();
+
+mostrarAlunos();
+
+</script>
+
+</body>
+</html>
